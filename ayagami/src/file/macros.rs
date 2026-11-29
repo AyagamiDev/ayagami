@@ -31,8 +31,9 @@ macro_rules! enum_conversion {
             type Error = ParseError;
 
             fn try_from(raw: $prim) -> Result<Self, ParseError> {
-                <$type>::from_repr(raw)
-                    .ok_or_else(|| ParseError::InvalidValue(format!("{:?}", raw)))
+                <$type>::from_repr(raw).ok_or_else(|| {
+                    ParseError::InvalidValue(format!("{} {:?} is unknown", stringify!($type), raw,))
+                })
             }
         }
     };
