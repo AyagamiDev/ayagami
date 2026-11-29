@@ -1,7 +1,17 @@
 [package]
 name = "ayagami-render"
-version = "0.1.0"
-edition = "2024"
+description = "2D puppet model rendering engine using Ayagami and WGPU (reference implementation)"
+authors = ["Hoshino Lina <lina@lina.yt>"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+homepage = "https://github.com/AyagamiDev/ayagami"
+repository = "https://github.com/AyagamiDev/ayagami"
+readme = "../README.md"
+categories = ["game-development", "rendering", "graphics", "multimedia"]
+keywords = ["2d-animation", "gamedev", "wgpu", "live2d", "cubism"]
+include = ["../LICENSE-APACHE", "../LICENSE-MIT", "**/*.rs", "**/*.toml", "**/*.wgsl"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -14,7 +24,7 @@ log = "0.4"
 pollster = "0.3"
 wgpu = "29.0"
 winit = { version = "0.30", features = ["android-native-activity"] }
-ayagami = { path = "../ayagami" }
+ayagami = { workspace = true }
 glam = { version = "0.33.1", features = ["bytemuck"] }
 derive_more = { version = "2.1.1", features = ["debug", "display"] }
 rayon = "1.12.0"

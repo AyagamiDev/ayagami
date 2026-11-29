@@ -1,7 +1,17 @@
 [package]
 name = "ayagami"
-version = "0.1.0"
-edition = "2024"
+description = "Open 2D puppet model runtime with Live2D model support"
+authors = ["Hoshino Lina <lina@lina.yt>"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+homepage = "https://github.com/AyagamiDev/ayagami"
+repository = "https://github.com/AyagamiDev/ayagami"
+readme = "../README.md"
+categories = ["game-development", "rendering", "graphics", "multimedia"]
+keywords = ["vtuber", "2d-animation", "gamedev", "live2d", "cubism"]
+include = ["../LICENSE-APACHE", "../LICENSE-MIT", "**/*.rs", "**/*.toml"]
 
 [dependencies]
 byteorder = "1.5.0"
