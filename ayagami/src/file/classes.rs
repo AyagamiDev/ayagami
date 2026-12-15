@@ -268,6 +268,7 @@ pub enum ParamSnapType {
     IntegerFloor = 0,
     IntegerSnap = 1,
     Normal = 3,
+    Unknown4 = 4,
 }
 
 enum_conversion!(ParamSnapType, u32);

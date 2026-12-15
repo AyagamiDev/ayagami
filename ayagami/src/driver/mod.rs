@@ -26,6 +26,9 @@ const DEPTH_FUDGE: f32 = 0.001;
 // If a param value is within this distance of a keypoint, round to it.
 const PARAM_FUDGE: f32 = 0.001;
 
+// For integer snap mode, if a param value is within this distance of an integer, round to it.
+const PARAM_SNAP: f32 = 0.1;
+
 type ItemStateMap<T, V> =
     UidCollection<<T as Model>::UidType, Vec<V>, HashMap<<T as Model>::Uid, V>>;
 struct ItemState<T: Model, V: Default>(ItemStateMap<T, V>);
@@ -1030,7 +1033,29 @@ impl<T: Model> Driver<T> {
                 pstate.clean = false;
             }
             if !pstate.clean {
-                let value = pstate.value.min(param.max()).max(param.min());
+                // I've never seen Cubism use these, except Unknown4 for unused params (?)
+                // Treating unknown4 as normal for now.
+                // Maybe this is a flags bit field and 4 means unused (and was added later)?
+                let value = match param.snap_type() {
+                    ParamSnapType::Normal | ParamSnapType::Unknown4 => pstate.value,
+                    ParamSnapType::IntegerFloor => pstate.value.floor(),
+                    ParamSnapType::IntegerSnap => {
+                        let floor = pstate.value.floor();
+                        let ceil = pstate.value.ceil();
+                        if pstate.value >= (floor - PARAM_SNAP)
+                            && pstate.value <= (floor + PARAM_SNAP)
+                        {
+                            floor
+                        } else if pstate.value >= (ceil - PARAM_SNAP)
+                            && pstate.value <= (ceil + PARAM_SNAP)
+                        {
+                            ceil
+                        } else {
+                            pstate.value
+                        }
+                    }
+                };
+                let value = value.min(param.max()).max(param.min());
                 pstate.value = value;
                 trace!(
                     ">> Updating param #{} {}: {:?}",
